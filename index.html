@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmRover — AI-Powered Precision Agriculture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0a0a0a;
+            --text: #ffffff;
+            --text-secondary: #888888;
+            --accent: #00d4ff;
+            --border: #222222;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Header/Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text);
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .status {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            padding: 4rem 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .hero .title {
+            font-family: 'Caveat', cursive;
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 4rem;
+            line-height: 1.6;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 5%;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        .skills-scroll {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 5%;
+            margin: 2rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 5%;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-number {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        h2 em {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem;
+            color: var(--text);
+        }
+
+        h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.8rem;
+            color: var(--text);
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            max-width: 900px;
+        }
+
+        strong {
+            color: var(--text);
+        }
+
+        ul, ol {
+            margin-bottom: 1.5rem;
+            margin-left: 2rem;
+        }
+
+        li {
+            color: var(--text-secondary);
+            margin-bottom: 0.7rem;
+            line-height: 1.7;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .skills-box {
+            background: transparent;
+        }
+
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+
+        .skill-category h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .skill-category ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .skill-category li {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            padding-left: 1rem;
+            position: relative;
+            margin-left: 0;
+        }
+
+        .skill-category li::before {
+            content: '-';
+            position: absolute;
+            left: 0;
+        }
+
+        /* Problem & Solution Grid */
+        .problem-solution {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 2rem 0;
+        }
+
+        .ps-box {
+            border-left: 2px solid var(--accent);
+            padding-left: 2rem;
+        }
+
+        .ps-box h4 {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .ps-box ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .ps-box li {
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            padding-left: 0;
+            margin-left: 0;
+        }
+
+        .ps-box li::before {
+            content: '→';
+            margin-right: 0.8rem;
+            color: var(--accent);
+        }
+
+        /* How It Works */
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .workflow-step {
+            border-left: 2px solid var(--accent);
+            padding-left: 2rem;
+        }
+
+        .step-number {
+            font-family: 'Courier Prime', monospace;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .workflow-step h4 {
+            font-size: 1.1rem;
+            margin: 0.5rem 0 0.8rem;
+            color: var(--text);
+        }
+
+        .workflow-step p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Tech Stack */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tech-card {
+            border-left: 2px solid var(--accent);
+            padding-left: 2rem;
+        }
+
+        .tech-card h4 {
+            font-size: 1.1rem;
+            margin: 0 0 0.5rem;
+            color: var(--text);
+        }
+
+        .tech-card p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Hardware */
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .hardware-item {
+            border-left: 2px solid var(--accent);
+            padding-left: 2rem;
+        }
+
+        .hardware-item h4 {
+            font-size: 1.1rem;
+            margin: 0 0 0.8rem;
+            color: var(--text);
+        }
+
+        .hardware-item p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-box {
+            border-left: 2px solid var(--accent);
+            padding-left: 2rem;
+        }
+
+        .feature-box h4 {
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-box h3 {
+            font-size: 1.2rem;
+            margin: 0.5rem 0 0.8rem;
+            color: var(--text);
+        }
+
+        .feature-box p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .team-member {
+            padding: 2rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            border-color: var(--accent);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .team-initials {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .team-name {
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: var(--text);
+            font-size: 1.1rem;
+        }
+
+        .team-role {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+        }
+
+        .team-bio {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .team-skills {
+            background: transparent;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border);
+            margin: 1rem 0;
+        }
+
+        .team-skills strong {
+            color: var(--text);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .skills-list {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .team-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .team-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .team-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* Impact Section */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .impact-card {
+            border-left: 2px solid var(--accent);
+            padding-left: 2rem;
+        }
+
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+
+        .impact-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        .max-width {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            nav {
+                display: none;
+            }
+
+            .about-content,
+            .problem-solution {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero .title {
+                font-size: 3rem;
+            }
+
+            h2 em {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1.5rem 3%;
+            }
+
+            section {
+                padding: 3rem 3%;
+            }
+
+            .hero {
+                padding: 3rem 3%;
+            }
+
+            .hero .title {
+                font-size: 2.5rem;
+            }
+
+            .skills-scroll {
+                padding: 1.5rem 3%;
+                font-size: 0.8rem;
+            }
+
+            nav {
+                gap: 1rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid,
+            .problem-solution {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">FR — FarmRover</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#problem">Problem</a>
+            <a href="#how">How It Works</a>
+            <a href="#tech">Technology</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+            <span class="status">Open for Collaboration</span>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>AI × AGRICULTURE × ROBOTICS</h1>
+            <h2 class="title">FarmRover</h2>
+            <p class="subtitle">An autonomous AI-powered robot transforming sustainable agriculture through intelligent automation, precision irrigation, and crop disease detection.</p>
+            <div class="scroll-indicator">↓ Scroll</div>
+        </section>
+
+        <!-- Skills Scroll -->
+        <div class="skills-scroll">
+            <span>◆ Python ◆ TensorFlow ◆ OpenCV ◆ Raspberry Pi ◆ IoT Sensors ◆ Computer Vision ◆ Deep Learning ◆ GPS Module ◆ SQLite ◆ Hardware Control ◆ Flask ◆ Keras ◆ PyTorch ◆ Obstacle Detection ◆ Agriculture ◆</span>
+        </div>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="section-number">01 / About</div>
+            <h2>Project Overview.</h2>
+            
+            <h3>What is FarmRover?</h3>
+            <p>
+                FarmRover is an innovative AI-powered precision agriculture robot designed to address critical challenges in modern farming. It autonomously monitors fields, detects crop diseases before they spread, and optimizes water usage through intelligent irrigation systems.
+            </p>
+            <p>
+                By combining robotics, artificial intelligence, IoT sensors, and computer vision, FarmRover brings data-driven decision making to farms of all sizes, making sustainable agriculture accessible and efficient.
+            </p>
+
+            <h3>Our Vision</h3>
+            <ul>
+                <li>Empower farmers worldwide with AI-driven precision farming</li>
+                <li>Reduce water waste by 40% through smart irrigation</li>
+                <li>Enable early disease detection for healthier crops</li>
+                <li>Provide real-time insights for informed farming decisions</li>
+                <li>Promote sustainable, environmentally-conscious agriculture</li>
+            </ul>
+        </section>
+
+        <!-- Problem & Solution -->
+        <section id="problem">
+            <div class="section-number">02 / Problem & Solution</div>
+            <h2>Challenges & <em>Opportunities.</em></h2>
+
+            <div class="problem-solution">
+                <div class="ps-box">
+                    <h4>🔴 The Problem</h4>
+                    <ul>
+                        <li>70% of water in agriculture is wasted through inefficient irrigation</li>
+                        <li>Crop diseases often detected too late, causing massive crop loss</li>
+                        <li>Manual field monitoring is time-consuming and inconsistent</li>
+                        <li>Farmers lack real-time data for informed decision-making</li>
+                        <li>Labor shortage makes large-scale farming increasingly difficult</li>
+                        <li>Unsustainable farming practices threaten soil and water resources</li>
+                    </ul>
+                </div>
+                <div class="ps-box">
+                    <h4>🟢 Our Solution</h4>
+                    <ul>
+                        <li>Autonomous robot with 24/7 field monitoring capability</li>
+                        <li>AI-powered disease detection using computer vision</li>
+                        <li>Smart irrigation based on real-time soil moisture data</li>
+                        <li>GPS mapping for precision agriculture</li>
+                        <li>Live dashboard for instant insights and alerts</li>
+                        <li>Sustainable, eco-friendly farming automation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how">
+            <div class="section-number">03 / How It Works</div>
+            <h2>The Complete <em>Workflow.</em></h2>
+
+            <div class="workflow-grid">
+                <div class="workflow-step">
+                    <div class="step-number">01</div>
+                    <h4>Autonomous Navigation</h4>
+                    <p>FarmRover navigates your field independently, using ultrasonic sensors and GPS for accurate positioning and obstacle avoidance.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">02</div>
+                    <h4>Environmental Sensing</h4>
+                    <p>IoT sensors collect real-time data on soil moisture, temperature, humidity, and pH levels across your field.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">03</div>
+                    <h4>Image Capture</h4>
+                    <p>High-resolution cameras capture detailed images of crops and leaves for analysis.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">04</div>
+                    <h4>AI Analysis</h4>
+                    <p>TensorFlow models analyze images to detect diseases, pest damage, and crop health indicators.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">05</div>
+                    <h4>Data Processing</h4>
+                    <p>Python algorithms process sensor data and create soil moisture heatmaps for the entire field.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">06</div>
+                    <h4>Smart Irrigation</h4>
+                    <p>Water pump system activates based on soil moisture levels, delivering precise amounts where needed.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">07</div>
+                    <h4>Alert Generation</h4>
+                    <p>System generates real-time alerts for diseases, water needs, and anomalies.</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">08</div>
+                    <h4>Live Reporting</h4>
+                    <p>Farmers receive comprehensive dashboards and reports on their device for immediate action.</p>
+                </div>
+            </div>
+
+            <h3>Key Features</h3>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h4>// 01 — IRRIGATION</h4>
+                    <h3>Smart Irrigation</h3>
+                    <p>Reduces water usage by 40% through precision watering based on real-time soil analysis.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>// 02 — AI</h4>
+                    <h3>Disease Detection</h3>
+                    <p>AI identifies crop diseases at early stages using computer vision for timely treatment.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>// 03 — GPS</h4>
+                    <h3>Field Heatmapping</h3>
+                    <p>Creates detailed soil moisture heatmaps showing wet and dry zones for precision farming.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>// 04 — DASHBOARD</h4>
+                    <h3>Real-time Monitoring</h3>
+                    <p>Live camera feed and comprehensive sensor data streaming to your device 24/7.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>// 05 — HARDWARE</h4>
+                    <h3>Autonomous Navigation</h3>
+                    <p>Self-navigating robot with advanced obstacle detection and intelligent field routing.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>// 06 — SCALE</h4>
+                    <h3>Scalable Solution</h3>
+                    <p>Works for any farm size, from small plots to large agricultural enterprises.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Stack -->
+        <section id="tech">
+            <div class="section-number">04 / Technology</div>
+            <h2>Tech <em>Stack.</em></h2>
+
+            <h3>Software Stack</h3>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>🐍 Python</h4>
+                    <p>Core programming language for AI/ML logic and control systems</p>
+                </div>
+                <div class="tech-card">
+                    <h4>🧠 TensorFlow</h4>
+                    <p>Deep learning framework for disease detection models</p>
+                </div>
+                <div class="tech-card">
+                    <h4>👁️ OpenCV</h4>
+                    <p>Computer vision library for image processing and analysis</p>
+                </div>
+                <div class="tech-card">
+                    <h4>💾 SQLite</h4>
+                    <p>Lightweight database for local data storage and logging</p>
+                </div>
+            </div>
+
+            <h3>Hardware Stack</h3>
+            <div class="hardware-grid">
+                <div class="hardware-item">
+                    <h4>Raspberry Pi 4</h4>
+                    <p>Primary processing unit with 4GB RAM and quad-core processor - the robot's brain</p>
+                </div>
+                <div class="hardware-item">
+                    <h4>Custom Mobile Platform</h4>
+                    <p>Lightweight chassis with motorized wheels for autonomous field navigation</p>
+                </div>
+                <div class="hardware-item">
+                    <h4>Sensor Suite</h4>
+                    <p>DHT22 (temp/humidity), soil moisture sensors, and ultrasonic sensors for obstacle detection</p>
+                </div>
+                <div class="hardware-item">
+                    <h4>Camera Module</h4>
+                    <p>Raspberry Pi Camera V2 (8MP) for high-quality image capture and real-time video</p>
+                </div>
+                <div class="hardware-item">
+                    <h4>GPS Module</h4>
+                    <p>NEO-6M GPS receiver for accurate field positioning and mapping</p>
+                </div>
+                <div class="hardware-item">
+                    <h4>Water System</h4>
+                    <p>DC pump with relay control for intelligent irrigation based on soil moisture</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team">
+            <div class="section-number">05 / Team</div>
+            <h2>Meet Our <em>Team.</em></h2>
+
+            <div class="team-grid">
+                <!-- Khushi -->
+                <div class="team-member">
+                    <div class="team-initials">KK</div>
+                    <div class="team-name">Khushi Karpe</div>
+                    <div class="team-role">CSE · 2nd Year<br>Project Lead</div>
+                    <p class="team-bio">
+                        Strategic visionary leading FarmRover with exceptional project management and technical leadership. She drives the project vision, manages team coordination, oversees hardware integration.
+                    </p>
+                    <div class="team-skills">
+                        <strong>Key Strengths</strong>
+                        <div class="skills-list">
+                            AI Architecture · Project Management<br>
+                            Hardware Integration · Team Leadership<br>
+                            Strategic Planning
+                        </div>
+                    </div>
+                    <div class="team-links">
+                        <a href="https://www.linkedin.com/in/khushi-karpe-174b77377" target="_blank">LinkedIn →</a>
+                    </div>
+                </div>
+
+                <!-- Sarthak -->
+                <div class="team-member">
+                    <div class="team-initials">SL</div>
+                    <div class="team-name">Sarthak Labhade</div>
+                    <div class="team-role">AI / ML Engineer</div>
+                    <p class="team-bio">
+                        Full-stack engineer building FarmRover's AI core and IoT infrastructure. He develops machine learning models, handles computer vision implementation, and manages embedded systems programming.
+                    </p>
+                    <div class="team-skills">
+                        <strong>Key Strengths</strong>
+                        <div class="skills-list">
+                            Python Programming · TensorFlow<br>
+                            IoT & Embedded Systems<br>
+                            Computer Vision · Full-stack Development
+                        </div>
+                    </div>
+                    <div class="team-links">
+                        <a href="https://www.linkedin.com/in/sarthak-labhade" target="_blank">LinkedIn →</a>
+                    </div>
+                </div>
+
+                <!-- Swamini -->
+                <div class="team-member">
+                    <div class="team-initials">SM</div>
+                    <div class="team-name">Swamini Mate</div>
+                    <div class="team-role">BCA · 2nd Year<br>Data Science</div>
+                    <p class="team-bio">
+                        Dedicated to data collection, model validation, and quality assurance. She ensures FarmRover's AI models are accurate and perform reliably in real agricultural scenarios.
+                    </p>
+                    <div class="team-skills">
+                        <strong>Key Strengths</strong>
+                        <div class="skills-list">
+                            Data Science & Analysis<br>
+                            Model Validation · Quality Assurance<br>
+                            Data Collection · Testing
+                        </div>
+                    </div>
+                    <div class="team-links">
+                        <a href="https://www.linkedin.com/in/swamini-mate-337192376" target="_blank">LinkedIn →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact Section -->
+        <section id="impact">
+            <div class="section-number">06 / Impact</div>
+            <h2>Real-World <em>Impact.</em></h2>
+
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-number">40%</div>
+                    <div class="impact-label">Water Savings</div>
+                    <div class="impact-desc">vs traditional irrigation methods</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">24/7</div>
+                    <div class="impact-label">Autonomous Operation</div>
+                    <div class="impact-desc">Round-the-clock field monitoring</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">Early</div>
+                    <div class="impact-label">Disease Detection</div>
+                    <div class="impact-desc">Before visible spread on crops</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">∞</div>
+                    <div class="impact-label">Scalability</div>
+                    <div class="impact-desc">Works for any farm size</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">SDG</div>
+                    <div class="impact-label">Sustainable Goals</div>
+                    <div class="impact-desc">Aligns with UN development goals</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-number">📊</div>
+                    <div class="impact-label">Real-Time Data</div>
+                    <div class="impact-desc">Instant insights for decisions</div>
+                </div>
+            </div>
+
+            <h3>UN Sustainable Development Goals</h3>
+            <p>
+                <strong>SDG 2 (Zero Hunger):</strong> Improves crop yields and food security through intelligent automation and early disease detection.
+            </p>
+            <p>
+                <strong>SDG 12 (Responsible Consumption):</strong> Achieves 40% water savings and reduces agricultural waste through precision farming.
+            </p>
+            <p>
+                <strong>SDG 13 (Climate Action):</strong> Reduces carbon footprint through optimized resource usage and sustainable farming practices.
+            </p>
+            <p>
+                <strong>SDG 15 (Life on Land):</strong> Protects soil health and biodiversity through data-driven, environmentally-conscious agriculture.
+            </p>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="section-number">07 / Contact</div>
+            <h2>Let's Connect.</h2>
+            <p>Open to collaborations, research partnerships, and AI/ML opportunities.</p>
+
+            <h3>Team Contacts</h3>
+            <div class="team-grid" style="margin-top: 2rem;">
+                <div class="team-member">
+                    <div class="team-name">Khushi Karpe</div>
+                    <div class="team-role">Project Lead</div>
+                    <div class="team-links">
+                        <a href="mailto:khushi.karpe_25uce@sanjivani.edu.in">Email →</a>
+                        <a href="tel:+919325105251">Call →</a>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">Sarthak Labhade</div>
+                    <div class="team-role">AI/ML Engineer</div>
+                    <div class="team-links">
+                        <a href="https://github.com/sarthaklabhade1212" target="_blank">GitHub →</a>
+                        <a href="https://www.linkedin.com/in/sarthak-labhade" target="_blank">LinkedIn →</a>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="team-name">Swamini Mate</div>
+                    <div class="team-role">BCA Student</div>
+                    <div class="team-links">
+                        <a href="https://www.linkedin.com/in/swamini-mate-337192376" target="_blank">LinkedIn →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        © 2025 FarmRover<br>
+        Engineered by Khushi Karpe, Sarthak Labhade & Swamini Mate<br>
+        Kopargaon, Maharashtra, India
+    </footer>
+</body>
+</html>
